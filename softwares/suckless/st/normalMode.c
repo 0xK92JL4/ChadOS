@@ -25,7 +25,7 @@ int exited=1, overlay=1;
 static inline Rune cChar(void) { return term.line[term.c.y][term.c.x].u; }
 static inline int pos(int p, int h) {return IS_SET(MODE_ALTSCREEN)?p:rangeY(p+h*histOff-insertOff);}
 static inline int contains(Rune l, char const * values, size_t const memSize) {
-	for (uint32_t i = 0; i < memSize; ++i) if (l == values[i]) return 1;
+	for (uint32_t i = 0; i < memSize; ++i) if (l == (Rune)(unsigned char)values[i]) return 1;
 	return 0;
 }
 static inline void decodeTo(char const *cs, size_t len, DynamicArray *arr) {
@@ -132,7 +132,7 @@ ExitState executeMotion(char const cs, KeySym const *const ks) {
 	} else if (contains(cs, "wWeEbB", 6)) {
 		int const low=cs<=90, off=tolower(cs)!='w', sgn=(tolower(cs)=='b')?-1:1;
 		size_t const l=strlen(wDelL), s=strlen(wDelS), maxIt=rows()*term.col;
-		for (int it=0, on=0; state.m.c > 0 && it < maxIt; ++it) {
+		for (int it=0, on=0; state.m.c > 0 && (size_t)it < maxIt; ++it) {
 		    // If an offset is to be performed in beginning or not in beginning, move in history.
 			if ((off || it) && historyMove(sgn, 0, 0)) break;
 			// Determine if the category of the current letter changed since last iteration.

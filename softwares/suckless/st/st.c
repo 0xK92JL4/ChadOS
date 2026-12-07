@@ -39,7 +39,7 @@
 
 /* macros */
 #define IS_SET(flag)		((term.mode & (flag)) != 0)
-#define ISCONTROLC0(c)		(BETWEEN(c, 0, 0x1f) || (c) == 0x7f)
+#define ISCONTROLC0(c)		((c) <= 0x1f || (c) == 0x7f)
 #define ISCONTROLC1(c)		(BETWEEN(c, 0x80, 0x9f))
 #define ISCONTROL(c)		(ISCONTROLC0(c) || ISCONTROLC1(c))
 #define ISDELIM(u)		(u && wcschr(worddelimiters, u))
@@ -239,7 +239,7 @@ extern int const buffSize;
 int histOp, histMode, histOff, insertOff, altToggle, *mark;
 Line *buf = NULL;
 static TCursor c[3];
-static inline int rows() { return IS_SET(MODE_ALTSCREEN) ? term.row : buffSize;}
+static inline int rows(void) { return IS_SET(MODE_ALTSCREEN) ? term.row : buffSize;}
 static inline int rangeY(int i) { while (i < 0) i += rows(); return i % rows();}
 
 ssize_t
@@ -719,6 +719,7 @@ execsh(char *cmd, char **args)
 void
 sigchld(int a)
 {
+	(void)a;
 	int stat;
 	pid_t p;
 
@@ -836,6 +837,7 @@ ttyread(void)
 		exit(0);
 	case -1:
 		die("couldn't read from shell: %s\n", strerror(errno));
+		return 0;
 	default:
 		buflen += ret;
 		written = twrite(buf, buflen, 0);
@@ -908,7 +910,7 @@ ttywriteraw(const char *s, size_t n)
 			 */
 			if ((r = write(cmdfd, s, (n < lim)? n : lim)) < 0)
 				goto write_error;
-			if (r < n) {
+			if ((size_t)r < n) {
 				/*
 				 * We weren't able to write out everything.
 				 * This means the buffer is getting full
@@ -1016,7 +1018,7 @@ tcursor(int mode)
 void
 treset(void)
 {
-	uint i;
+	int i;
 
 	term.c = (TCursor){{
 		.mode = ATTR_NULL,
@@ -1307,7 +1309,7 @@ int32_t
 tdefcolor(const int *attr, int *npar, int l)
 {
 	int32_t idx = -1;
-	uint r, g, b;
+	int r, g, b;
 
 	switch (attr[*npar + 1]) {
 	case 2: /* direct color in RGB space */
@@ -1322,7 +1324,7 @@ tdefcolor(const int *attr, int *npar, int l)
 		b = attr[*npar + 4];
 		*npar += 4;
 		if (!BETWEEN(r, 0, 255) || !BETWEEN(g, 0, 255) || !BETWEEN(b, 0, 255))
-			fprintf(stderr, "erresc: bad rgb color (%u,%u,%u)\n",
+			fprintf(stderr, "erresc: bad rgb color (%d,%d,%d)\n",
 				r, g, b);
 		else
 			idx = TRUECOLOR(r, g, b);
@@ -1867,7 +1869,7 @@ osc_color_response(int num, int index, int is_osc4)
 
 	n = snprintf(buf, sizeof buf, "\033]%s%d;rgb:%02x%02x/%02x%02x/%02x%02x\007",
 	             is_osc4 ? "4;" : "", num, r, r, g, g, b, b);
-	if (n < 0 || n >= sizeof(buf)) {
+	if (n < 0 || (size_t)n >= sizeof(buf)) {
 		fprintf(stderr, "error: %s while printing %s response\n",
 		        n < 0 ? "snprintf failed" : "truncation occurred",
 		        is_osc4 ? "osc4" : "osc");
@@ -1925,7 +1927,7 @@ strhandle(void)
 			if (narg < 2)
 				break;
 			p = strescseq.args[1];
-			if ((j = par - 10) < 0 || j >= LEN(osc_table))
+			if ((j = par - 10) < 0 || (size_t)j >= LEN(osc_table))
 				break; /* shouldn't be possible */
 
 			if (!strcmp(p, "?")) {
@@ -2038,6 +2040,7 @@ strreset(void)
 void
 sendbreak(const Arg *arg)
 {
+	(void)arg;
 	if (tcsendbreak(cmdfd, 0))
 		perror("Error sending break");
 }
@@ -2055,18 +2058,21 @@ tprinter(char *s, size_t len)
 void
 toggleprinter(const Arg *arg)
 {
+	(void)arg;
 	term.mode ^= MODE_PRINT;
 }
 
 void
 printscreen(const Arg *arg)
 {
+	(void)arg;
 	tdump();
 }
 
 void
 printsel(const Arg *arg)
 {
+	(void)arg;
 	tdumpsel();
 }
 
@@ -2108,7 +2114,7 @@ tdump(void)
 void
 tputtab(int n)
 {
-	uint x = term.c.x;
+	int x = term.c.x;
 
 	if (n > 0) {
 		while (x < term.col && n--)
