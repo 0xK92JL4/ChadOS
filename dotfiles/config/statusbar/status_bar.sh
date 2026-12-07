@@ -12,12 +12,11 @@ update_status() {
     local time_str updates song status module
 
     time_str=$("$STATUS_DIR/time.sh")
-    updates=$("$STATUS_DIR/new_package_count.sh")
     song=$("$STATUS_DIR/current_song.sh")
 
     status=
 
-    for module in "$song" "$updates" "$time_str"; do
+    for module in "$song" "$time_str"; do
         [[ -n $module ]] || continue
 
         if [[ -n $status ]]; then
