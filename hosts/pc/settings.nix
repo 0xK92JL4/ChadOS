@@ -1,9 +1,9 @@
 {
   user = "chad";
-  groups = [ "wheel" ];
+  groups = [ "wheel" "networkmanager" ];
 
   device = "/dev/vda";
   bootSize = "512M";
-  rootSize = "5G";
+  rootSize = "50G";
   homeSize = "100%";
 }

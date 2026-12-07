@@ -9,7 +9,7 @@ SEPARATOR="┆"
 sleep_pid=
 
 update_status() {
-    local time_str updates song status module
+    local time_str song status module
 
     time_str=$("$STATUS_DIR/time.sh")
     song=$("$STATUS_DIR/current_song.sh")

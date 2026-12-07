@@ -56,6 +56,7 @@ printf 'root:%s\n%s:%s\n' "$ROOT_PASSWORD" "$NEW_USER" "$NEW_PASSWORD" \
 
 # Copy of the repo in the new home
 mkdir -p "/mnt/home/$NEW_USER"
+chmod 700 "/mnt/home/$NEW_USER"
 cp -r "$PWD" "/mnt/home/$NEW_USER/.sys"
 nixos-enter --root /mnt -c "chown -R $NEW_USER:users /home/$NEW_USER"
 

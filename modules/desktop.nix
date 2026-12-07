@@ -6,8 +6,25 @@
     displayManager.startx.enable = true;
   };
 
+  fonts.packages = with pkgs; [
+    nerd-fonts.hack
+    noto-fonts-color-emoji
+  ];
+
   environment.systemPackages = with pkgs; [
-    dmenu dunst numlockx st svkbd unclutter
-    xbindkeys xclip xwallpaper xrandr xrdb xset xsetroot setxkbmap
+    dmenu
+    dunst
+    numlockx
+    setxkbmap
+    st
+    svkbd
+    unclutter
+    xbindkeys
+    xclip
+    xrandr
+    xrdb
+    xset
+    xsetroot
+    xwallpaper
   ];
 }
