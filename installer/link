@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SYS="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+HOST="${1:-$(hostname)}"
+BACKUP="$HOME/.dotfiles-backup"
+
+[ -d "$SYS/hosts/$HOST/runtime" ] || { echo "No runtime dir for host: $HOST" >&2; exit 1; }
+
+# link <source> <target>: back up real files, replace symlinks
+link() {
+    local src=$1 dst=$2
+    if [ -e "$dst" ] && [ ! -L "$dst" ]; then
+        mkdir -p "$BACKUP"
+        mv "$dst" "$BACKUP/$(basename "$dst").$(date +%s)"
+    fi
+    ln -sfn "$src" "$dst"
+}
+
+for f in bashrc bash_profile vimrc xinitrc Xresources xbindkeysrc gitconfig; do
+    link "$SYS/dotfiles/$f" "$HOME/.$f"
+done
+
+mkdir -p "$HOME/.config"
+for d in "$SYS"/dotfiles/config/*; do
+    link "$d" "$HOME/.config/$(basename "$d")"
+done
+
+link "$SYS/hosts/$HOST/runtime" "$HOME/.config/host"
+link "$SYS/wallpaper/kaneki-lize.png" "$HOME/.wp.png"
