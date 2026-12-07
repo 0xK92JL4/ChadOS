@@ -1,6 +1,7 @@
 {
   imports = [
     ./audio.nix
+    ./bluetooth.nix
     ./boot.nix
     ./desktop.nix
     ./dev.nix

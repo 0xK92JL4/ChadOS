@@ -14,6 +14,7 @@
   environment.systemPackages = with pkgs; [
     dmenu
     dunst
+    libnotify
     numlockx
     setxkbmap
     st
