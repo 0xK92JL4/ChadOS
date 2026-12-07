@@ -22,7 +22,7 @@ DynamicArray searchStr=UTF8_ARRAY, cCmd=UTF8_ARRAY, lCmd=UTF8_ARRAY;
 Glyph styleCmd;
 char posBuffer[10], braces[6][3] = { {"()"}, {"<>"}, {"{}"}, {"[]"}, {"\"\""}, {"''"}};
 int exited=1, overlay=1;
-static inline Rune cChar() { return term.line[term.c.y][term.c.x].u; }
+static inline Rune cChar(void) { return term.line[term.c.y][term.c.x].u; }
 static inline int pos(int p, int h) {return IS_SET(MODE_ALTSCREEN)?p:rangeY(p+h*histOff-insertOff);}
 static inline int contains(Rune l, char const * values, size_t const memSize) {
 	for (uint32_t i = 0; i < memSize; ++i) if (l == values[i]) return 1;
@@ -267,7 +267,7 @@ void historyOverlay(int x, int y, Glyph* g) {
 	else if ((x==cHist->x) ^ (y==cHist->y)) g->bg = currentBg;
 	else if (x==cHist->x) g->mode^=ATTR_REVERSE;
 }
-void historyPreDraw() {
+void historyPreDraw(void) {
 	static Pos op = {.p={0, 0, 0}};
 	historyOpToggle(1, 0);
 	// Draw the cursor cross if changed
