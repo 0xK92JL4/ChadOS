@@ -182,7 +182,7 @@ static void bpress(XEvent *);
 static void bmotion(XEvent *);
 static void propnotify(XEvent *);
 static void selnotify(XEvent *);
-static void selclear_(XEvent *);
+static void selclear_(XEvent *) __attribute__((unused));
 static void selrequest(XEvent *);
 static void setsel(char *, Time);
 static void mousesel(XEvent *, int);
@@ -261,6 +261,7 @@ static uint buttons; /* bit field of pressed buttons */
 void
 clipcopy(const Arg *dummy)
 {
+	(void)dummy;
 	Atom clipboard;
 
 	free(xsel.clipboard);
@@ -277,6 +278,7 @@ clipcopy(const Arg *dummy)
 void
 clippaste(const Arg *dummy)
 {
+	(void)dummy;
 	Atom clipboard;
 
 	clipboard = XInternAtom(xw.dpy, "CLIPBOARD", 0);
@@ -287,6 +289,7 @@ clippaste(const Arg *dummy)
 void
 selpaste(const Arg *dummy)
 {
+	(void)dummy;
 	XConvertSelection(xw.dpy, XA_PRIMARY, xsel.xtarget, XA_PRIMARY,
 			xw.win, CurrentTime);
 }
@@ -294,6 +297,7 @@ selpaste(const Arg *dummy)
 void
 numlock(const Arg *dummy)
 {
+	(void)dummy;
 	win.mode ^= MODE_NUMLOCK;
 }
 
@@ -319,6 +323,7 @@ zoomabs(const Arg *arg)
 void
 zoomreset(const Arg *arg)
 {
+	(void)arg;
 	Arg larg;
 
 	if (defaultfontsize > 0) {
@@ -355,7 +360,7 @@ mousesel(XEvent *e, int done)
 	int type, seltype = SEL_REGULAR;
 	uint state = e->xbutton.state & ~(Button1Mask | forcemousemod);
 
-	for (type = 1; type < LEN(selmasks); ++type) {
+	for (type = 1; type < (int)LEN(selmasks); ++type) {
 		if (match(selmasks[type], state)) {
 			seltype = type;
 			break;
@@ -634,6 +639,7 @@ xclipcopy(void)
 void
 selclear_(XEvent *e)
 {
+	(void)e;
 	selclear();
 }
 
@@ -810,12 +816,12 @@ xloadcolor(int i, const char *name, Color *ncolor)
 	return XftColorAllocName(xw.dpy, xw.vis, xw.cmap, name, ncolor);
 }
 
-void normalMode() { historyModeToggle((win.mode ^=MODE_NORMAL) & MODE_NORMAL); }
+void normalMode(void) { historyModeToggle((win.mode ^=MODE_NORMAL) & MODE_NORMAL); }
 
 void
 xloadcols(void)
 {
-	int i;
+	size_t i;
 	static int loaded;
 	Color *cp;
 
@@ -828,11 +834,11 @@ xloadcols(void)
 	}
 
 	for (i = 0; i < dc.collen; i++)
-		if (!xloadcolor(i, NULL, &dc.col[i])) {
+		if (!xloadcolor((int)i, NULL, &dc.col[i])) {
 			if (colorname[i])
 				die("could not allocate color '%s'\n", colorname[i]);
 			else
-				die("could not allocate color %d\n", i);
+				die("could not allocate color %zu\n", i);
 		}
 	loaded = 1;
 }
@@ -840,7 +846,7 @@ xloadcols(void)
 int
 xgetcolor(int x, unsigned char *r, unsigned char *g, unsigned char *b)
 {
-	if (!BETWEEN(x, 0, dc.collen - 1))
+	if (x < 0 || (size_t)x >= dc.collen)
 		return 1;
 
 	*r = dc.col[x].color.red >> 8;
@@ -855,7 +861,7 @@ xsetcolorname(int x, const char *name)
 {
 	Color ncolor;
 
-	if (!BETWEEN(x, 0, dc.collen - 1))
+	if (x < 0 || (size_t)x >= dc.collen)
 		return 1;
 
 	if (!xloadcolor(x, name, &ncolor))
@@ -1100,7 +1106,7 @@ ximopen(Display *dpy)
 	XIMCallback imdestroy = { .client_data = NULL, .callback = ximdestroy };
 	XICCallback icdestroy = { .client_data = NULL, .callback = xicdestroy };
 
-	xw.ime.xim = XOpenIM(xw.dpy, NULL, NULL, NULL);
+	xw.ime.xim = XOpenIM(dpy, NULL, NULL, NULL);
 	if (xw.ime.xim == NULL)
 		return 0;
 
@@ -1127,6 +1133,8 @@ ximopen(Display *dpy)
 void
 ximinstantiate(Display *dpy, XPointer client, XPointer call)
 {
+	(void)client;
+	(void)call;
 	if (ximopen(dpy))
 		XUnregisterIMInstantiateCallback(xw.dpy, NULL, NULL, NULL,
 		                                 ximinstantiate, NULL);
@@ -1135,6 +1143,9 @@ ximinstantiate(Display *dpy, XPointer client, XPointer call)
 void
 ximdestroy(XIM xim, XPointer client, XPointer call)
 {
+	(void)xim;
+	(void)client;
+	(void)call;
 	xw.ime.xim = NULL;
 	XRegisterIMInstantiateCallback(xw.dpy, NULL, NULL, NULL,
 	                               ximinstantiate, NULL);
@@ -1144,6 +1155,9 @@ ximdestroy(XIM xim, XPointer client, XPointer call)
 int
 xicdestroy(XIC xim, XPointer client, XPointer call)
 {
+	(void)xim;
+	(void)client;
+	(void)call;
 	xw.ime.xic = NULL;
 	return 1;
 }
@@ -1516,7 +1530,7 @@ xdrawglyphfontspecs(const XftGlyphFontSpec *specs, Glyph base, int len, int x, i
 	}
 
 	/* Change basic system colors [0-7] to bright system colors [8-15] */
-	if ((base.mode & ATTR_BOLD_FAINT) == ATTR_BOLD && BETWEEN(base.fg, 0, 7))
+	if ((base.mode & ATTR_BOLD_FAINT) == ATTR_BOLD && base.fg <= 7)
 		fg = &dc.col[base.fg + 8];
 
 	if (IS_SET(MODE_REVERSE)) {
@@ -1805,6 +1819,7 @@ xximspot(int x, int y)
 void
 expose(XEvent *ev)
 {
+	(void)ev;
 	redraw();
 }
 
@@ -1819,6 +1834,7 @@ visibility(XEvent *ev)
 void
 unmap(XEvent *ev)
 {
+	(void)ev;
 	win.mode &= ~MODE_VISIBLE;
 }
 
@@ -1900,7 +1916,7 @@ char*
 kmap(KeySym k, uint state)
 {
 	Key *kp;
-	int i;
+	size_t i;
 
 	/* Check for mapped keys out of X11 function keys. */
 	for (i = 0; i < LEN(mappedkeys); i++) {
@@ -2005,7 +2021,7 @@ cmessage(XEvent *e)
 		} else if (e->xclient.data.l[1] == XEMBED_FOCUS_OUT) {
 			win.mode &= ~MODE_FOCUSED;
 		}
-	} else if (e->xclient.data.l[0] == xw.wmdeletewin) {
+	} else if ((Atom)e->xclient.data.l[0] == xw.wmdeletewin) {
 		ttyhangup();
 		exit(0);
 	}
