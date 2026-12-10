@@ -1,9 +1,10 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
+
 let
   ds4-remapper = pkgs.stdenv.mkDerivation {
     pname = "ds4-remapper";
     version = "1.0.0";
-    src = ../softwares/ds4-remapper;
+    src = inputs.ds4-remapper;
 
     nativeBuildInputs = [ pkgs.pkg-config ];
     buildInputs = [ pkgs.libevdev ];

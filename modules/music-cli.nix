@@ -1,11 +1,11 @@
-{ pkgs, settings, ... }:
+{ pkgs, settings, inputs, ... }:
 let
   home = "/home/${settings.user}";
 
   music-cli = pkgs.stdenv.mkDerivation {
     pname = "music-cli";
     version = "1.0.0";
-    src = ../softwares/music-cli;
+    src = inputs.music-cli;
 
     nativeBuildInputs = [ pkgs.pkg-config ];
     buildInputs = [ pkgs.sqlite pkgs.utf8proc ];
@@ -20,3 +20,4 @@ in
 {
   environment.systemPackages = [ music-cli ];
 }
+

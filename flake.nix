@@ -6,7 +6,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # separate repos, used only as source trees
     music-cli    = { url = "github:0xK92JL4/music-cli";    flake = false; };
     ds4-remapper = { url = "github:0xK92JL4/ds4-remapper"; flake = false; };
     media-center = { url = "github:0xK92JL4/media-center"; flake = false; };
