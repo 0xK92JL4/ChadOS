@@ -64,7 +64,7 @@ static char *tagsel[][2] = {
 };
 
 /* tagging */
-static const char *tags[] = { "", "", "", "", "", "󰏪", "󰑈", "", "󰀻", "󰍳"};
+static const char *tags[] = { "", "", "", "", "", "󰏪", "󰑈", "", "󰀻", "󰍳"};
 
 static const Rule rules[] = {
 	/* xprop(1):
