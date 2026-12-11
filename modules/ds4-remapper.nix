@@ -9,6 +9,11 @@ let
     nativeBuildInputs = [ pkgs.pkg-config ];
     buildInputs = [ pkgs.libevdev ];
 
+    postPatch = ''
+      substituteInPlace packaging/70-ds4-remapper.rules \
+      --replace-fail "/bin/chmod" "${pkgs.coreutils}/bin/chmod"
+    '';
+
     makeFlags = [
       "PREFIX=${placeholder "out"}"
       "UDEV_RULES_DIR=${placeholder "out"}/lib/udev/rules.d"

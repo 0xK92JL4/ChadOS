@@ -6,6 +6,8 @@
     ./desktop.nix
     ./dev.nix
     ./disko.nix
+    ./ds4-remapper.nix
+    ./media-center.nix
     ./music-cli.nix
     ./network.nix
     ./nix.nix
