@@ -1,7 +1,13 @@
-{ ... }:
+{ settings, inputs, ... }:
 {
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
 
-  home-manager.users.${settings.user} = import ../home/default.nix;
+  home-manager.extraSpecialArgs = {
+    inherit inputs;
+  };
+
+  home-manager.users.${settings.user} = {
+    imports = [ ../home ];
+  };
 }
