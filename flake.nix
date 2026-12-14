@@ -1,8 +1,14 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
     disko = {
       url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    home-manager = {
+      url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -11,16 +17,21 @@
     media-center = { url = "github:0xK92JL4/media-center"; flake = false; };
   };
 
-  outputs = { nixpkgs, disko, ... }@inputs:
+  outputs = { nixpkgs, disko, home-manager, ... }@inputs:
     let
       mkHost = name: nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
+
         specialArgs = {
           inherit inputs;
-          settings = import ./hosts/${name}/settings.nix // { hostname = name; };
+          settings = import ./hosts/${name}/settings.nix // {
+            hostname = name;
+          };
         };
+
         modules = [
           disko.nixosModules.disko
+          home-manager.nixosModules.home-manager
           ./hosts/${name}
         ];
       };

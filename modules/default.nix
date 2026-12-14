@@ -7,6 +7,7 @@
     ./dev.nix
     ./disko.nix
     ./ds4-remapper.nix
+    ./home-manager.nix
     ./media-center.nix
     ./music-cli.nix
     ./network.nix
