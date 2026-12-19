@@ -6,3 +6,5 @@
 
 Xft.dpi: 96
 
+st.font: HackNerdFontMono-Regular:size=14:antialias=true:autohint=true
+

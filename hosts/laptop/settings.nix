@@ -2,7 +2,7 @@
   user = "chad";
   groups = [ "wheel" "networkmanager" "video" ];
 
-  device = "/dev/nvme0n1";
+  device = "/dev/changethat";
   bootSize = "512M";
   rootSize = "50G";
   homeSize = "100%";
