@@ -8,6 +8,8 @@
     lldb
     man-pages
     man-pages-posix
+    python3
+    ruby
     valgrind
   ];
 }
