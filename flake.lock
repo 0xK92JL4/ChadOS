@@ -1,0 +1,120 @@
+{
+  "nodes": {
+    "disko": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797487853,
+        "narHash": "sha256-VIwO+hqaTPucB9gInsZNw3VCpLr+irPc+nq6IVZhpAc=",
+        "owner": "nix-community",
+        "repo": "disko",
+        "rev": "a4a30114d91417e1cb2e211418eb8a952cbfd760",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "disko",
+        "type": "github"
+      }
+    },
+    "ds4-remapper": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796903570,
+        "narHash": "sha256-sqYWYupMY668qsyAPevtAlTjkE3SUF0X9ZsIoVz0ZH4=",
+        "owner": "0xK92JL4",
+        "repo": "ds4-remapper",
+        "rev": "9f0aad852ad0263e082872be1d31402792bc0585",
+        "type": "github"
+      },
+      "original": {
+        "owner": "0xK92JL4",
+        "repo": "ds4-remapper",
+        "type": "github"
+      }
+    },
+    "home-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797701612,
+        "narHash": "sha256-vsrt3LMW0FZYh1oYJD2IWq3IHsS3ec9Js1DhaBrWd3U=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "3c830b3ed879d0919da958ec9f3e30ab54e736bc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "media-center": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797247192,
+        "narHash": "sha256-JbOfe7VDF9BCLzCDfYl9VyomApSYN8l/42KeC3Axeog=",
+        "owner": "0xK92JL4",
+        "repo": "media-center",
+        "rev": "1c165cc3d7a103a352516a3952832ee79613df63",
+        "type": "github"
+      },
+      "original": {
+        "owner": "0xK92JL4",
+        "repo": "media-center",
+        "type": "github"
+      }
+    },
+    "music-cli": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796760463,
+        "narHash": "sha256-pDz4HbnCVg1POkDhkh9qtbRfg6mj5LfIlw37pdVAh/0=",
+        "owner": "0xK92JL4",
+        "repo": "music-cli",
+        "rev": "c66c9449506b32cc6248273154d5d17b062b7b91",
+        "type": "github"
+      },
+      "original": {
+        "owner": "0xK92JL4",
+        "repo": "music-cli",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "disko": "disko",
+        "ds4-remapper": "ds4-remapper",
+        "home-manager": "home-manager",
+        "media-center": "media-center",
+        "music-cli": "music-cli",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
