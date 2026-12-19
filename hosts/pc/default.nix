@@ -3,6 +3,7 @@
   imports = [
     ../../modules
     ./hardware-configuration.nix
+    ./shared-partition.nix
   ];
 
   networking.hostName = settings.hostname;
