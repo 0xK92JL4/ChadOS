@@ -2,7 +2,7 @@
   imports = [
     ./audio.nix
     ./bluetooth.nix
-    ./boot.nix
+    ./boot/default.nix
     ./desktop.nix
     ./dev.nix
     ./disko.nix

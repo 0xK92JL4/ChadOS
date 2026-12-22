@@ -1,0 +1,85 @@
+# Background
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+# Animation configuration
+branch_count = 6;
+fade_frames = 18;
+
+active_branch = 0;
+phase = 0;
+
+# Load snowflake branches
+for (i = 0; i < branch_count; i++)
+{
+    image = Image("branch-" + (i + 1) + ".png");
+
+    sprites[i] = Sprite(image);
+
+    sprites[i].SetX(
+        Window.GetWidth() / 2 - image.GetWidth() / 2
+    );
+
+    sprites[i].SetY(
+        Window.GetHeight() / 2 - image.GetHeight() / 2
+    );
+
+    sprites[i].SetZ(i);
+
+    sprites[i].SetOpacity(1);
+}
+
+# Animation callback
+fun refresh_callback ()
+{
+    phase++;
+
+    if (phase <= fade_frames)
+    {
+        # Fade out
+        opacity = 1 - phase / fade_frames;
+    }
+    else if (phase <= fade_frames * 2)
+    {
+        # Fade back in
+        opacity = (phase - fade_frames) / fade_frames;
+    }
+    else
+    {
+        # Finish current branch
+        sprites[active_branch].SetOpacity(1);
+
+        # Advance clockwise
+        active_branch = (active_branch + 1) % branch_count;
+
+        phase = 0;
+        opacity = 1;
+    }
+
+    sprites[active_branch].SetOpacity(opacity);
+}
+
+# Shutdown: 8 frames per branch, about 1 s in total
+shutdown_frames = 8;
+tick = 0;
+
+fun shutdown_callback ()
+{
+    tick++;
+
+    for (i = 0; i < branch_count; i++)
+    {
+        opacity = 1 - (tick - i * shutdown_frames) / shutdown_frames;
+
+        if (opacity > 1) opacity = 1;
+        if (opacity < 0) opacity = 0;
+
+        sprites[i].SetOpacity(opacity);
+    }
+}
+
+# Register animation
+if (Plymouth.GetMode() == "boot")
+    Plymouth.SetRefreshFunction(refresh_callback);
+else
+    Plymouth.SetRefreshFunction(shutdown_callback);

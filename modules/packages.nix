@@ -4,21 +4,21 @@
   i18n.defaultLocale = "en_US.UTF-8";
   nixpkgs.config.allowUnfree = true; # discord
 
-  # Tools
   environment.systemPackages = with pkgs; [
+
+    # Tools
     curl
     ffmpeg
     htop
+    moreutils
     psmisc
     tree
     unzip
     yt-dlp
     zip
     zoxide
-  ];
 
-  # Applications
-  environment.systemPackages = with pkgs; [
+    # Applications
     anki
     discord
     firefox

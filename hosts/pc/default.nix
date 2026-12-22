@@ -7,6 +7,7 @@
     ./audio-eq.nix
   ];
 
+  boot.kernelParams = [ "plymouth.use-simpledrm" ];
   networking.hostName = settings.hostname;
   system.stateVersion = "25.11";
 }
