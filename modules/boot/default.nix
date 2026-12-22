@@ -10,7 +10,7 @@
       systemd-boot = {
         enable = true;
         editor = false;
-        configurationLimit = 3;
+        configurationLimit = 5;
       };
 
       efi.canTouchEfiVariables = true;
