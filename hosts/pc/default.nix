@@ -3,7 +3,7 @@
   imports = [
     ../../modules
     ./hardware-configuration.nix
-    ./shared-partition.nix
+    ./disko.nix
     ./audio-eq.nix
   ];
 
