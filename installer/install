@@ -42,8 +42,13 @@ nixos-generate-config --no-filesystems --show-hardware-config \
   > "hosts/$HOST/hardware-configuration.nix"
 git add -f "hosts/$HOST/hardware-configuration.nix"
 
-# Partition, format, mount
-nix run github:nix-community/disko -- \
+# Use the exact Disko revision pinned in flake.lock
+DISKO_REV=$(nix eval --raw --expr \
+  '(builtins.fromJSON (builtins.readFile ./flake.lock)).nodes.disko.locked.rev')
+
+[[ -n "$DISKO_REV" ]] || { echo "ERROR: Could not determine Disko revision from flake.lock"; exit 1; }
+
+nix run "github:nix-community/disko/$DISKO_REV" -- \
   --mode destroy,format,mount --yes-wipe-all-disks \
   --flake ".#$HOST"
 
